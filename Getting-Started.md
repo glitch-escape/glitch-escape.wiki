@@ -155,7 +155,7 @@ The important part to note is:
 - This system actually generates C# code, which you can then use.
 - Input can be dispatched either using interfaces (ie. interfaces generated from your input mappings, w/ each input mapping corresponding to a generated C# interface), which you can... actually I'm not sure how you're supposed to wire this up at this point, as the API has changed a bit over the last year... but the other option is to just use Unity Events / dynamic dispatch, ie. it'll just automagically (or not so automagically) fire input callbacks on all attached scripts when you attach a script that routes input for you.
 
-TLDR: there's a high level, GUI-based system that's fairly easy to use. And if you have trouble with that (and/or want to understand how it all works), there's a low level API that's great for prototyping w/ just code.
+TLDR: there's a high level, GUI-based system that's fairly easy to use. And if you have trouble with that (and/or want to understand how it all works), there's a low level API that's great for prototyping w/ just code. It's a bit complicated but is worth it, if you want to support anything beyond just keyboard / mouse, and in a nice way.
 
 # Other topics
 
