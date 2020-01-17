@@ -28,7 +28,8 @@ Follow this style guide: [https://github.com/raywenderlich/c-sharp-style-guide](
 
 (note: although I personally prefer [K&R](https://en.wikipedia.org/wiki/Indentation_style#K&R_style) indentation over Allman)
 
-Prefer descriptive names over short ones. Do NOT use single letter abbreviations or underscores.
+- Prefer descriptive names over short ones. 
+- Do NOT use single letter abbreviations or underscores.
 
 ## Nouns vs verbs:
 
