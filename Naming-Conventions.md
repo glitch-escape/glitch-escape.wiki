@@ -17,10 +17,10 @@
 - Master should be kept clean w/ latest playable version
 - Features (tasks) should create new branches (feature branches) + make changes there
 - Feature branches should always be merged in using pull requests
-- Feature branches should always be deleted (ie. you should not continue doing work in them) when you submit a pull request
-- Pull requests are for code review
+- Feature branches should always be deleted (ie. you should not continue doing work in them) after you submit a pull request. Instead, checkout master, pull, and create a new branch. If the new thing that you'll be working on depended on changes made to your last branch, and the PR has not yet been approved, merge those changes in manually by merging from that branch.
+- Pull requests are for code review, ie. they exist so that new changes can be reviewed by other members of the team. To review a PR, you can check out its respective branch, check that it didn't break anything, and code can be reviewed by checking the file changes under 'changed files'
 - If we need you to make changes, you should go back to that branch, make changes, and push.
-- Sometime in the future, I will lock access permissions to master, ie. you will NOT be able to push or merge changes to master without using pull requests
+- Sometime in the future, I may turn on branch protection on master, ie. you will NOT be able to push or merge changes to master without using pull requests
 
 # Code style + naming conventions:
 
