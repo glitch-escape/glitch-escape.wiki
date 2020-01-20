@@ -148,7 +148,7 @@ Here's a more recent keynote that goes over some of the higher level features: h
 The important part to note is:
 
 - The new input system is very overengineered, and consists of several levels of APIs:
-- The low level API (eg. `Keyboard.current.aKey.isPressed()`, or `Keyboard.current.aKey.ReadValue<double>()`, or `Gamepad.current.leftStick.ReadValue<Vector2>()`), is very straightforward (and fully type checked!), but fairly cumbersome to use.
+- The low level API (eg. `Keyboard.current.aKey.isPressed()`, or `Keyboard.current.aKey.ReadValue<double>()`, or `Gamepad.current.leftStick.ReadValue<Vector2>()`), is very straightforward (and fully type checked!), but it's low level and making input bindings manually with it is somewhat tedious
 - There's a data driven config system using 'input action assets', which has a pretty nice GUI w/ search + autocomplete to make wiring up controls very simple / straightforward.
 - This system actually generates C# code, which you can then use.
 - Input can be dispatched either using interfaces (ie. interfaces generated from your input mappings, w/ each input mapping corresponding to a generated C# interface), which you can... actually I'm not sure how you're supposed to wire this up at this point, as the API has changed a bit over the last year... but the other option is to just use Unity Events / dynamic dispatch, ie. it'll just automagically (or not so automagically) fire input callbacks on all attached scripts when you attach a script that routes input for you.
