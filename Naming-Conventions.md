@@ -9,7 +9,7 @@
 
 # Github branches:
 
-- branches should be named `lower-case-with-dashes`, and should only contain a-z characters, '-', and '/'.
+- as per git convention, branches should be named `lower-case-with-dashes`, and should only contain a-z characters, '-', and '/'.
 - you can add a 'feature' prefix for features, ie `feature/<your-named-feature>`
 
 ## Feature Branch Workflow:
