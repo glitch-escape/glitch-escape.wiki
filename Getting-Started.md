@@ -18,8 +18,6 @@ If you're new to unity check out:
 
 If you know how to use git, clone the repository from [http://github.com/glitch-escape/glitch-escape](http://github.com/glitch-escape/glitch-escape). 
 
-If not, read below:
-
 ## Jetbrains Rider (and other IDEs)
 
 You can get free licenses to all Jetbrains IDEs while you're a student: [https://www.jetbrains.com/community/education/](https://www.jetbrains.com/community/education/)
@@ -28,7 +26,7 @@ Do it, and get Jetbrains Rider (it's a really nice C# IDE).
 
 Personally I use it with sublime text keybindings: [https://plugins.jetbrains.com/plugin/12551-sublime-text-keymap/](https://plugins.jetbrains.com/plugin/12551-sublime-text-keymap/); jetbrains' default keybindings are bizzare, and sublime's keybindings are a lot better. These keybindings aren't perfect, but they're pretty close :)
 
-## Github: Getting Started
+## Git / Github: Getting Started
 
 Sign up for github: [https://github.com](https://github.com)
 
