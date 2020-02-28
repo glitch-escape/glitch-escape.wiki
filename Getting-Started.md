@@ -55,46 +55,18 @@ If you're working on scenes, you'll need to get this set up:
 # Project Structure
 
 - `Assets/`
-    - `GlitchEscape/`
-        - `Art/` => finished (and WIP) art assets
-            - `Characters/`
-            - `Environment/`
-            - `Items/`
-            - `VFX/`
-            - `UI/`
-            - These `Art/` folders have the following optional subfolder(s):
-                - `Models/` => final / WIP 3d models (FBX, Blend, etc. goes here)
-                - `Textures/` => texture assets (if these are stored separately, and for 2d stuff)
-                - `Animations/` => mostly exists for animations built *in unity*, for VFX, etc
-                - `Materials/` => Unity materials
-                - `Shaders/` => Custom unity shaders (and shader graph stuff...?)
+    - `GlitchEscape/` => all glitch escape assets (non glitch-escape assets can go in other subfolders) 
+        - `Art/` => Models, materials, and textures, organized by object / category
         - `Scenes/`
-            - `Testing/` => use for stuff you're testing (ie. gameplay mechanics, etc)
-            - `Levels/` => final (and WIP) game levels
+            - `TestScenes/` => test scenes (any new feature should have a corresponding test scene + prefab(s))
+            - `Levels/` => finished + WIP levels planned for the vertical and/or release, incl main menu + tutorialization
         - `Prefabs/`
             - Stuff we place in a level.
             - Must be reusable.
             - Everything in a scene should be in a prefab (eventually).
             - Note: you can create a prefab by dragging + dropping a game object to the project window.
             - Implemented by...
-        - `Scripts/`
-            - `Player/` => player controller + player gameplay mechanics
-                - `Camera/` => camera controller(s)
-                - `Movement/` => player movement, movement mechanics, any code-driven movement animation controller scripts...?
-                - `Mechanics/` => any additional gameplay mechanics that act on / are part of the player object
-            - `Systems/`
-                - Any core gameplay systems that are *not* part of the player object: maze switching, AI...?
-            - `Enemies/`
-                - Enemy controller scripts + mechanics
-            - `Environment/`
-                - Environment scripts: puzzle mechanics, etc
-            - `Items/`
-                - Item implementation + mechanics (if implemented)
-            - `UI/`
-                - User interface code
-            - Notes:
-                - These might be somewhat redundant, but are open to change. As is these just exist to give us some structure and to prevent stuff from getting too messy with files in ad-hoc locations.
-                - Generally, a **System** refers to eg. an AI system, is generally a singleton (or equivalent, ie. one instance of it that gets stuck on a single empty prefab / game object). And it is something that a level designer does *not* directly interact with. Whereas a **Script** refers to a bit of code, which may use **System(s)** (or not), that a level designer just uses to achieve a specific, design-driven goal.
+        - `Scripts/` => scripts; may need to be internally reorganized at some point 
         - `Config/`
             - `Input/`
                 - `Input.inputactions`
@@ -106,8 +78,7 @@ If you're working on scenes, you'll need to get this set up:
                 - Unity editor scripts (custom tools + editor extensions, etc)
                 - If we need them, this is where to add them
     - `Samples/`
-        - By convention, anything not strictly part of our project should go here (eg. examples showing how the new unity input system should work; demo assets and setups from other projects, etc)
-        - This is specifically why all of the Glitch Escape files are in `Assets/GlitchEscape`: to make it clear that those files are part of glitch escape, `Samples/` are not, and any uncategorized files are in limbo until they get sorted out / cleaned up.
+        - Unity samples, etc
     - `Plugins/`
         - ignore this
 
@@ -128,7 +99,7 @@ We can either:
 
 ## Shader Graph
 
-We should probably use this for artist-friendly shaders, if we need custom shaders / materials. Idk if we need this, but if we do, this is better than writing shaders in HLSL: [https://docs.unity3d.com/Packages/com.unity.shadergraph@6.9/manual/Create-Shader-Graph.html](https://docs.unity3d.com/Packages/com.unity.shadergraph@6.9/manual/Create-Shader-Graph.html)
+Pretty cool; we're extensively using this for the project (and note: we're using the _universal render pipeline_)[https://docs.unity3d.com/Packages/com.unity.shadergraph@6.9/manual/Create-Shader-Graph.html](https://docs.unity3d.com/Packages/com.unity.shadergraph@6.9/manual/Create-Shader-Graph.html)
 
 ## New input system
 
@@ -144,16 +115,6 @@ Documentation is a little bit hard to find. These videos a little bit out of dat
 - https://www.youtube.com/watch?v=mvuXOyKz7k4
 
 Here's a more recent keynote that goes over some of the higher level features: https://www.youtube.com/watch?v=hw3Gk5PoZ6A
-
-The important part to note is:
-
-- The new input system is very overengineered, and consists of several levels of APIs:
-- The low level API (eg. `Keyboard.current.aKey.isPressed()`, or `Keyboard.current.aKey.ReadValue<double>()`, or `Gamepad.current.leftStick.ReadValue<Vector2>()`), is very straightforward (and fully type checked!), but it's low level and making input bindings manually with it is somewhat tedious
-- There's a data driven config system using 'input action assets', which has a pretty nice GUI w/ search + autocomplete to make wiring up controls very simple / straightforward.
-- This system actually generates C# code, which you can then use.
-- Input can be dispatched either using interfaces (ie. interfaces generated from your input mappings, w/ each input mapping corresponding to a generated C# interface), which you can... actually I'm not sure how you're supposed to wire this up at this point, as the API has changed a bit over the last year... but the other option is to just use Unity Events / dynamic dispatch, ie. it'll just automagically (or not so automagically) fire input callbacks on all attached scripts when you attach a script that routes input for you.
-
-TLDR: there's a high level, GUI-based system that's fairly easy to use. And if you have trouble with that (and/or want to understand how it all works), there's a low level API that's great for prototyping w/ just code. It's a bit complicated but is worth it, if you want to support anything beyond just keyboard / mouse, and in a nice way.
 
 # Other topics
 
